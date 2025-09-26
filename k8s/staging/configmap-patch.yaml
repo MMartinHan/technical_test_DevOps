@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: devsu-demo-config
+data:
+  DEBUG: "True"
+  ALLOWED_HOSTS: "staging.devsu-demo.com,staging-devsu-demo.local"
+  SECURE_SSL_REDIRECT: "False"

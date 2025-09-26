@@ -1,0 +1,33 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: production
+
+resources:
+- ../base
+
+patches:
+- path: deployment-patch.yaml
+  target:
+    kind: Deployment
+    name: devsu-demo
+- path: configmap-patch.yaml
+  target:
+    kind: ConfigMap
+    name: devsu-demo-config
+- path: ingress-patch.yaml
+  target:
+    kind: Ingress
+    name: devsu-demo-ingress
+- path: hpa-patch.yaml
+  target:
+    kind: HorizontalPodAutoscaler
+    name: devsu-demo-hpa
+
+replicas:
+- name: devsu-demo
+  count: 5
+
+images:
+- name: ghcr.io/your-username/devsu-demo-devops-python
+  newTag: IMAGE_TAG
